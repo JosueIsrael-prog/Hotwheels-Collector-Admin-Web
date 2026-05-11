@@ -115,7 +115,6 @@ namespace HotwheelsCollector.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // API Endpoint para Cascada
         [HttpGet]
         public async Task<JsonResult> GetHotwheelsByCategoria(int categoriaId)
         {
@@ -131,6 +130,13 @@ namespace HotwheelsCollector.Admin.Controllers
                 .ToListAsync();
             
             return Json(items);
+        }
+
+        [HttpGet]
+        public IActionResult Simulador()
+        {
+            ViewData["CategoriaId"] = new SelectList(_context.Categorias, "Id", "Nombre");
+            return View();
         }
 
         private async Task ValidarIdTecnico(Hotwheel hotwheel)

@@ -1,0 +1,67 @@
+@{ ViewData["Title"] = "Simulador de Plusvalía"; }
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-dark text-white text-center py-3">
+            <h3 class="mb-0"><i class="bi bi-graph-up-arrow"></i> Simulador MSVP</h3>
+            <p class="small mb-0">Motor de Similitud y Valoración Proyectada</p>
+        </div>
+        <div class="card-body p-4">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">1. Seleccione Categoría</label>
+                    <select id="ddlCategoria" class="form-select form-select-lg" asp-items="ViewBag.CategoriaId">
+                        <option value="">-- Seleccionar Serie --</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">2. Seleccione Modelo (Cascada)</label>
+                    <select id="ddlModelo" class="form-select form-select-lg" disabled>
+                        <option value="">-- Primero elija una categoría --</option>
+                    </select>
+                </div>
+            </div>
+            <div id="resultadoSimulacion" class="mt-4" style="display:none;">
+                <div class="alert alert-info border-0 shadow-sm">
+                    <h4 id="resNombre" class="alert-heading"></h4>
+                    <p id="resDetalle" class="mb-0"></p>
+                    <hr>
+                    <div class="row text-center">
+                        <div class="col-4"><h5>Hoy</h5><p class="fs-4 fw-bold text-primary">$10.00</p></div>
+                        <div class="col-4"><h5>5 Años</h5><p class="fs-4 fw-bold text-success" id="res5y"></p></div>
+                        <div class="col-4"><h5>10 Años</h5><p class="fs-4 fw-bold text-success" id="res10y"></p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $('#ddlCategoria').change(function() {
+            var catId = $(this).val();
+            var ddlModelo = $('#ddlModelo');
+            $('#resultadoSimulacion').hide();
+            ddlModelo.empty().append('<option value="">-- Cargando... --</option>').prop('disabled', true);
+            if (catId) {
+                $.get('/Hotwheels/GetHotwheelsByCategoria', { categoriaId: catId }, function(data) {
+                    ddlModelo.empty().append('<option value="">-- Seleccione el Modelo --</option>');
+                    $.each(data, function(i, item) {
+                        ddlModelo.append($('<option>', { value: item.id, text: item.nombreModelo, 'data-year': item.anioLanzamiento, 'data-serie': item.serie }));
+                    });
+                    ddlModelo.prop('disabled', false);
+                });
+            }
+        });
+        $('#ddlModelo').change(function() {
+            var selected = $(this).find(':selected');
+            if (selected.val()) {
+                $('#resNombre').text(selected.text());
+                $('#resDetalle').text("Serie: " + selected.data('serie') + " | Año: " + selected.data('year'));
+                $('#res5y').text("$" + (10 * 1.8).toFixed(2));
+                $('#res10y').text("$" + (10 * 3.5).toFixed(2));
+                $('#resultadoSimulacion').fadeIn();
+            }
+        });
+    </script>
+}
