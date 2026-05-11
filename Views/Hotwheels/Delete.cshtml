@@ -1,0 +1,44 @@
+@model HotwheelsCollector.Admin.Models.Hotwheel
+
+@{
+    ViewData["Title"] = "Eliminar Registro";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card border-danger shadow">
+                <div class="card-header bg-danger text-white py-3">
+                    <h4 class="mb-0"><i class="bi bi-exclamation-triangle"></i> ¿Eliminar de la Base de Datos?</h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Estás a punto de eliminar un registro maestro del sistema.</p>
+                    <hr />
+                    <dl class="row text-start px-4">
+                        <dt class="col-sm-5 text-muted">ID Técnico</dt>
+                        <dd class="col-sm-7"><code class="fw-bold">@Model.IdTecnico</code></dd>
+                        
+                        <dt class="col-sm-5 text-muted">Modelo</dt>
+                        <dd class="col-sm-7 fw-bold">@Model.NombreModelo</dd>
+
+                        <dt class="col-sm-5 text-muted">Categoría</dt>
+                        <dd class="col-sm-7">@Model.Categoria?.Nombre</dd>
+
+                        <dt class="col-sm-5 text-muted">Año</dt>
+                        <dd class="col-sm-7">@Model.AnioLanzamiento</dd>
+                    </dl>
+                    
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-danger py-2 fw-bold">
+                                <i class="bi bi-trash"></i> Confirmar Eliminación Permanente
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar y Volver</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

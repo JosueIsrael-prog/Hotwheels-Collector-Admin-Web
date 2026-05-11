@@ -1,0 +1,81 @@
+@model HotwheelsCollector.Admin.Models.Hotwheel
+
+@{
+    ViewData["Title"] = "Registro Maestro";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white py-3">
+                    <h4 class="mb-0 text-center"><i class="bi bi-plus-circle"></i> Nuevo Registro Maestro</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+                        <div class="row g-3">
+                            <!-- ID Técnico y Categoría -->
+                            <div class="col-md-6">
+                                <label asp-for="IdTecnico" class="form-label fw-bold">ID Técnico (Formato: HW-XXXXX)</label>
+                                <input asp-for="IdTecnico" class="form-control" placeholder="HW-12345" />
+                                <span asp-validation-for="IdTecnico" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="CategoriaId" class="form-label fw-bold">Categoría</label>
+                                <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.CategoriaId">
+                                    <option value="">-- Seleccione Categoría --</option>
+                                </select>
+                                <span asp-validation-for="CategoriaId" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Modelo y Serie -->
+                            <div class="col-md-8">
+                                <label asp-for="NombreModelo" class="form-label fw-bold">Nombre del Modelo</label>
+                                <input asp-for="NombreModelo" class="form-control" />
+                                <span asp-validation-for="NombreModelo" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="AnioLanzamiento" class="form-label fw-bold">Año</label>
+                                <input asp-for="AnioLanzamiento" class="form-control" type="number" value="2024" />
+                                <span asp-validation-for="AnioLanzamiento" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label asp-for="Serie" class="form-label fw-bold">Serie / Colección</label>
+                                <input asp-for="Serie" class="form-control" placeholder="Ej: HW Screen Time" />
+                                <span asp-validation-for="Serie" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Checkbox Limitado -->
+                            <div class="col-12">
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input" type="checkbox" asp-for="EsLimitado" id="chkLimitado">
+                                    <label class="form-check-label fw-bold" for="chkLimitado">
+                                        ¿Es Edición Limitada / Especial?
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left"></i> Volver
+                            </a>
+                            <button type="submit" class="btn btn-success px-5">
+                                <i class="bi bi-save"></i> Guardar Registro
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
